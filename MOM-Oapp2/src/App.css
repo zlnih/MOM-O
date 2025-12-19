@@ -1,0 +1,1262 @@
+/* ===========================
+   전체 배경 + 폰 프레임
+   =========================== */
+
+/* 바깥 회색 배경 */
+.App {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f3f4f6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* 휴대폰 프레임 */
+.phone {
+  width: 390px;
+  height: 844px;
+  background: #ffe6f2; /* 연핑크 */
+  border-radius: 32px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  position: relative; /* 인디케이터 기준 */
+  overflow: hidden;
+}
+
+/* ===========================
+   START 화면
+   =========================== */
+
+.start-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* 세로 가운데 */
+  align-items: center;      /* 가로 가운데 */
+  height: 100%;
+}
+
+
+/* MOM-O 로고 텍스트 */
+.logo-text {
+  font-size: 48px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); /* 그림자 세게 */
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+/* 복숭아 이미지 */
+.peach-img {
+  width: 220px;
+  margin: 24px 0 24px; /* 위아래 간격 줄여서 모여 있게 */
+}
+
+/* START 버튼 */
+.start-btn {
+  width: 80%;
+  padding: 16px 0;
+  margin-top: 24px; /* auto 제거해서 너무 아래로 안 떨어지게 */
+  border-radius: 20px;
+  border: none;
+  background: #ffffff;
+  color: #444;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===========================
+   홈 화면 공통 레이아웃
+   =========================== */
+
+.home-screen {
+  flex: 1;
+  position: relative;      /* 안쪽 요소들을 absolute로 배치하기 위함 */
+  display: flex;
+  flex-direction: column;
+}
+
+/* 상단 상태바 느낌 */
+/* 상단 상태바 (아이폰 스타일) */
+.home-top {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* 🔥 왼쪽 패딩 더 줌 – 피그마처럼 시간 좀 더 안쪽으로 */
+  padding: 0 18px 0 26px;
+  font-size: 14px;
+  color: #111;
+}
+
+/* 왼쪽 시간 */
+.status-left {
+  font-weight: 600;
+  font-size: 17px;
+}
+
+/* 오른쪽 아이콘 묶음 */
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== 셀 신호 막대 ===== */
+
+.cell-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.cell-bar {
+  width: 3px;
+  border-radius: 999px;
+  background: #111;
+}
+
+.cell-bar:nth-child(1) {
+  height: 6px;
+}
+.cell-bar:nth-child(2) {
+  height: 8px;
+}
+.cell-bar:nth-child(3) {
+  height: 10px;
+}
+.cell-bar:nth-child(4) {
+  height: 12px;
+}
+
+
+/* ===== 배터리 ===== */
+
+.battery {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.battery-body {
+  width: 18px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1.5px solid #111;
+  padding: 1px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+
+.battery-level {
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background: #111;
+}
+
+.battery-cap {
+  width: 2px;
+  height: 6px;
+  border-radius: 1px;
+  background: #111;
+}
+
+
+/* 🔥 스크롤 되는 본문 영역 */
+.home-scroll {
+  position: absolute;
+  top: 44px;           /* 상태바 높이만큼 아래에서 시작 */
+  bottom: 56px;        /* 탭바 높이만큼 위에서 끝 */
+  left: 0;
+  right: 0;
+
+  overflow-y: auto;    /* 여기에서 스크롤 발생 */
+  padding: 12px 16px 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===========================
+   상단 메뉴 4개 (자가진단~미니게임)
+   =========================== */
+
+.chip-section {
+  margin-bottom: 16px;
+}
+
+.chip-row {
+  display: flex;
+  gap: 12px;
+}
+
+.chip {
+  flex: 1;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.chip-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 28px;        /* 조금 키워주면 더 정중앙됨 */
+  line-height: 1;         /* 이거 필수 */
+
+  padding-bottom: 2px;    /* 🔥 핵심: 이걸로 정확히 중앙에 보이게 보정 */
+}
+
+.chip-label {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ===========================
+   섹션 공통 스타일
+   =========================== */
+
+.section {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;  /* 텍스트 아래 공백 넉넉히 */
+  line-height: 1.4;
+}
+
+/* ===========================
+   추천 강연 카드 (TED 2개)
+   =========================== */
+
+.card-row {
+  display: flex;
+  gap: 8px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 12px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+/* TED 카드 전체 (링크) */
+.video-card {
+  flex: 1;
+  padding: 0;
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* 🔥 두 썸네일 완전 같은 크기 */
+.video-thumb-img {
+  width: 100%;
+  height: 120px;       /* 강제로 동일 높이 */
+  object-fit: cover;   /* 비율 유지하면서 잘라냄 */
+  border-radius: 16px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* TED 제목 */
+.video-title {
+  font-size: 11px;
+}
+
+/* ===========================
+   ACT / 명상 큰 카드들
+   =========================== */
+
+.big-card {
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 18px;
+  margin-bottom: 12px;
+}
+
+/* 🔥 big-card를 링크(<a>)로 쓸 때 기본 파란색/밑줄 제거 */
+a.big-card,
+a.big-card:visited,
+a.big-card:hover,
+a.big-card:active {
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+.big-card-img {
+  width: 100%;
+  display: block;
+}
+
+.big-card-title {
+  font-size: 13px;
+  padding: 8px 8px 10px;
+  color: #111 !important;
+  text-decoration: none !important;
+}
+
+
+/* ===========================
+   하단 탭바
+   =========================== */
+
+.tabbar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  height: 56px;
+  background: #ffffff;
+  display: flex;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  z-index: 5;
+}
+
+.tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tab.active {
+  font-weight: 700;
+  border-top: 2px solid #000;
+}
+
+/* ===========================
+   아이폰 홈 인디케이터 (맨 아래 검은 바)
+   =========================== */
+
+.home-indicator {
+  position: absolute;
+  bottom: 6px;               /* 탭바 안쪽에 살짝 걸치게 */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 5px;
+  background: #000;
+  opacity: 0.24;
+  border-radius: 3px;
+  pointer-events: none;      /* 클릭 방해 X */
+  z-index: 10;               /* 탭바보다 위에 보이게 */
+}
+
+/* ===========================
+   자가진단 챗봇 화면
+   =========================== */
+
+.chat-screen {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 상단 자가진단 헤더 (뒤로가기 + 제목) */
+.chat-header {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px 4px;
+}
+
+.back-btn {
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  padding: 4px 4px 4px 0;
+  cursor: pointer;
+}
+
+.chat-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-left: 8px;
+}
+
+.chat-title-emoji {
+  margin-left: 4px;
+}
+
+/* 탭 영역 */
+.chat-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 8px 16px 0;
+}
+
+.chat-tab {
+  flex: 1;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 0;
+  font-size: 13px;
+  background: #f4dff0;
+  color: #666;
+  cursor: pointer;
+}
+
+.chat-tab.active {
+  background: #ffffff;
+  color: #111;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* 채팅 전체 스크롤 영역 */
+.chat-content {
+  position: absolute;
+  top: 120px;
+  left: 0;
+  right: 0;
+  bottom: 70px;
+  padding: 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+}
+
+/* 말풍선 한 줄 */
+.chat-row {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+
+/* 봇 메시지 → 왼쪽 정렬 */
+.chat-row.bot {
+  justify-content: flex-start;
+}
+
+/* 사용자 메시지 → 오른쪽 정렬 */
+.chat-row.user {
+  justify-content: flex-end;
+}
+
+/* 봇 아바타 */
+.chat-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  margin-right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+/* 첫 번째 메시지 외 빈 아바타 */
+.chat-avatar-placeholder {
+  width: 30px;
+  height: 30px;
+  margin-right: 6px;
+  visibility: hidden;
+}
+
+/* 말풍선 공통 스타일 */
+.chat-bubble {
+  border-radius: 18px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 80%;
+  white-space: pre-line;
+}
+
+/* 봇 말풍선 */
+.chat-bubble.bot {
+  background: #ffffff;
+  color: #111;
+}
+
+/* 사용자 말풍선 */
+.chat-bubble.user {
+  background: #000000;
+  color: #ffffff;
+  max-width: 65%;
+}
+
+/* 입력창 */
+.chat-input-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-input {
+  flex: 1;
+  height: 42px;
+  border-radius: 999px;
+  border: none;
+  padding: 0 16px;
+  font-size: 14px;
+  outline: none;
+}
+
+.chat-send-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: none;
+  background: #000;
+  color: #fff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   게시판 공통 레이아웃
+   ========================================================= */
+
+.board-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #ffe6f2;
+  position: relative;
+}
+
+/* 상단 헤더 (게시판 / 인기 게시물) */
+.board-header {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+}
+
+.board-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.icon-btn {
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* 스크롤 영역 (목록/상세 공통 베이스) */
+.board-scroll {
+  position: absolute;
+  top: 96px;   /* 상태바 + 헤더 */
+  bottom: 56px; /* 탭바 높이 */
+  left: 0;
+  right: 0;
+  overflow-y: auto;
+  padding: 8px 16px 80px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 검색창 */
+
+.board-search {
+  margin-bottom: 12px;
+  background: #fdfdfd;
+  border-radius: 18px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+.search-icon {
+  font-size: 14px;
+  margin-right: 6px;
+}
+
+.board-search-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+}
+
+/* 섹션 & 카테고리 */
+
+.board-section {
+  margin-top: 12px;
+}
+
+.board-section-title {
+  text-align: center !important;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.board-category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.board-category-card {
+  border: none;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px 10px;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.board-category-icon {
+  font-size: 20px;
+}
+
+.board-category-label {
+  font-size: 13px;
+}
+
+.board-divider {
+  height: 12px;
+  margin: 20px 0 4px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* 게시물 카드 (목록 + 상세 공통) */
+
+.board-post-card {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.board-post-main {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 16px 14px 14px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.board-post-nick-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.board-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #ffe3f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.board-nickname {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.board-tag {
+  font-size: 11px;
+  color: #888;
+}
+
+.board-post-text {
+  margin-top: 4px;
+}
+
+.board-post-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.board-post-body {
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: pre-line;
+}
+
+.board-post-meta {
+  display: flex;
+  gap: 14px;
+  font-size: 11px;
+  margin-top: 8px;
+  padding: 2px 4px 0 4px;
+}
+
+/* 상세 화면에서 스크롤 영역 조금 더 아래까지 쓰도록 조정 */
+
+.board-detail-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+/* 상세 화면에서 스크롤 영역 조금 더 위로 붙이고, 위 패딩 줄이기 */
+.board-detail-scroll {
+  top: 20px;          /* 기존 96px보다 살짝 위로 붙이기 */
+  bottom: 128px;      /* 이모티콘 줄 + 입력창 영역 */
+  padding-top: 4px;   /* 맨 위 여백 조금만 주기 */
+}
+
+
+/* 댓글 리스트 */
+
+.comment-list {
+  margin-top: 16px;
+}
+
+.comment-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.comment-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #ffe3f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.comment-bubble {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 8px 12px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+  max-width: 260px;
+}
+
+.comment-nickname {
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.comment-text {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* 모모티콘 줄 – 입력창 바로 위, 고정 */
+
+.momo-sticker-row {
+  padding: 6px 16px;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-start;
+}
+
+.fixed-momo-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 112px; /* 입력창(72) + 여백 */
+}
+
+/* 개별 모모티콘 */
+
+.momo-sticker {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: none;
+  background: #ffeef8;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* 댓글 입력 바 (인디케이터 위에 고정) */
+
+.comment-input-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 72px;          /* 탭바 위쪽, 홈 인디케이터와 비슷하게 */
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 8;
+}
+
+.sticker-toggle-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: none;
+  background: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.comment-input {
+  flex: 1;
+  border-radius: 18px;
+  border: none;
+  padding: 8px 12px;
+  font-size: 13px;
+  outline: none;
+}
+
+.comment-send-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: none;
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ===========================
+   Q&A 리스트 화면 전용
+   =========================== */
+
+/* 상단 글쓰기 버튼 */
+.qna-write-btn {
+  width: 100%;
+  border: none;
+  border-radius: 18px;
+  background: #ffffff;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+/* 글쓰기 버튼 아래 점선 구분선 */
+.qna-divider {
+  height: 0;
+  border-bottom: 2px dashed rgba(0, 0, 0, 0.08);
+  margin: 8px 0 12px;
+}
+
+/* ===========================
+   Q&A 글쓰기 화면 전용
+   =========================== */
+
+/* Q&A 글쓰기 스크롤 영역 */
+.qna-write-scroll {
+  flex: 1;
+  padding: 12px 18px 80px;   /* ← 왼/오 패딩 18px로 통일 (게시판이랑 맞춤) */
+  overflow-y: auto;
+  overflow-x: hidden;        /* ← 가로 스크롤 막기 */
+  box-sizing: border-box;    /* 패딩 포함해서 100% 안 넘게 */
+  -webkit-overflow-scrolling: touch;
+}
+
+
+/* 제목 input */
+.qna-input-title {
+  width: 100%;
+  border: none;
+  border-radius: 18px;
+  background: #ffffff;
+  padding: 12px 14px;
+  font-size: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+}
+
+/* 본문 textarea */
+.qna-input-body {
+  width: 100%;
+  min-height: 180px;
+  border: none;
+  border-radius: 18px;
+  background: #ffffff;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: none;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+  white-space: pre-wrap;
+  box-sizing: border-box;
+}
+
+/* 카테고리 섹션 */
+.qna-category-section {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.qna-category-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* 라디오 줄 하나 */
+.qna-radio-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 13px;
+}
+
+/* 실제 input은 숨기고 */
+.qna-radio-input {
+  display: none;
+}
+
+/* 겉 원 */
+.qna-radio-circle {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2px solid #bbb;
+  box-sizing: border-box;
+}
+
+/* 체크됐을 때 안에 동그라미 채워지는 효과 */
+.qna-radio-input:checked + .qna-radio-circle {
+  border-color: #111;
+  box-shadow: inset 0 0 0 4px #111;
+}
+
+/* 라벨 글자 */
+.qna-radio-label {
+  font-size: 13px;
+}
+
+/* 업로드 버튼 */
+.qna-upload-btn {
+  width: 100%;
+  border: none;
+  border-radius: 18px;
+  background: #ffffff;
+  padding: 14px 0;
+  margin-top: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+}
+
+/* ===========================
+   미니게임 오버레이 전체
+   =========================== */
+.mini-game-overlay {
+  position: fixed;
+  inset: 0;                 /* top:0, right:0, bottom:0, left:0 */
+  background: #f5f5f7;      /* 앱 전체 배경과 자연스럽게 맞음 */
+  display: flex;            /* showMiniGame이 true일 때만 렌더링되므로 flex로 고정 */
+  flex-direction: column;
+  z-index: 9999;            /* 모든 화면 위로 올라오게 */
+}
+
+/* ===========================
+   상단 뒤로가기 바
+   =========================== */
+.mini-game-header {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  background: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.mini-game-header .back-btn {
+  border: none;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* ===========================
+   iframe 영역
+   =========================== */
+.mini-game-frame {
+  width: 100%;
+  height: calc(100vh - 52px); /* 위 헤더 높이만 빼고 나머지 전체를 iframe이 채움 */
+  border: none;
+}
+
+/* ===========================
+   마이페이지 기본 레이아웃
+   =========================== */
+.mypage-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffe6f2;
+}
+
+/* 상단 제목 바 */
+.mypage-header {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+  background: #ffe6f2; /* 연핑크 */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.mypage-title {
+  flex: 1;
+  text-align: center;
+}
+
+.icon-btn-placeholder {
+  width: 24px; /* 오른쪽 정렬 맞추기용 */
+}
+
+/* 스크롤 영역 전체 분홍 */
+.mypage-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 80px;
+  background: #ffe6f2;
+}
+
+/* 프로필 영역 */
+.mypage-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mypage-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.mypage-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mypage-profile-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mypage-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.mypage-id {
+  font-size: 13px;
+  color: #666;
+}
+
+/* 실선 / 점선 */
+.mypage-line {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.16);
+  margin: 16px 0;
+}
+
+.mypage-dashed-line {
+  border-top: 1px dashed rgba(0, 0, 0, 0.3);
+  margin: 20px 0;
+}
+
+/* 섹션 라벨 (커뮤니티 / 기타) */
+.mypage-section-label {
+  margin-top: 8px;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* 각 메뉴 행 */
+.mypage-item {
+  padding: 10px 0;
+  font-size: 15px;
+}
+
+/* ===========================
+   Q&A 페이징 (페이지 번호)
+   =========================== */
+
+.qna-pagination {
+  display: flex;
+  flex-direction: row;   /* 🔥 가로 방향으로 강제 */
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 16px;      /* 리스트랑 간격 */
+  margin-bottom: 40px;   /* 하단 탭바랑 간격 넉넉히 */
+}
+
+.qna-page-btn {
+  display: inline-flex;      /* 🔥 flex지만 줄 바꿈 안 생기도록 */
+  justify-content: center;
+  align-items: center;
+
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+
+  border-radius: 999px;
+  border: none;
+  background: #f5e8ff;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.qna-page-btn.active {
+  background: #e1b6ff;
+  font-weight: 600;
+}
+
+.qna-page-btn:hover {
+  opacity: 0.9;
+}
+
+
+/* 개별 페이지 버튼 */
+.page-btn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px;
+
+  border-radius: 999px;         /* 동그란 알약 모양 */
+  border: 1px solid #f4b7cc;    /* 연핑크 테두리 (홈/게시판 계열로 맞춰주세요) */
+  background: #ffffff;
+  font-size: 12px;
+  color: #444;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+  outline: none;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: all 0.15s ease;
+}
+
+/* 활성화된 페이지 (현재 페이지) */
+.page-btn.active {
+  background: #ff8fb3;      /* 메인 포인트 컬러랑 맞추면 됨 */
+  color: #ffffff;
+  border-color: #ff8fb3;
+  box-shadow: 0 4px 10px rgba(255, 143, 179, 0.5);
+}
+
+/* 마우스 올렸을 때(웹에서 볼 때용) */
+.page-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 강연 / 명상 공통 레이아웃 */
+.lecture-scroll {
+  padding: 12px 16px 24px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lecture-section {
+  margin-bottom: 24px;
+}
+
+.lecture-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* 가로 스크롤 행 */
+.lecture-row {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.lecture-row::-webkit-scrollbar {
+  height: 4px;
+}
+
+/* 카드 하나 */
+.lecture-card {
+  flex: 0 0 180px; /* 카드 폭 고정 → 3개 정도 가로 스크롤 느낌 */
+  text-decoration: none;
+  color: inherit;
+}
+
+.lecture-thumb {
+  width: 100%;
+  height: 110px;
+  border-radius: 16px;
+  object-fit: cover;
+  display: block;
+}
+
+.lecture-card-title {
+  margin-top: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
